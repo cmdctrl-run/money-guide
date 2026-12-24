@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Let's Make You Some Money — Setup Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F5F0;
+      --surface: #FFFFFF;
+      --surface-soft: #ECEAE2;
+      --pine: #112A20;
+      --emerald: #1D4D38;
+      --mint: #E4EFE8;
+      --gold: #C28D38;
+      --ink: #161A17;
+      --muted: #5C655F;
+      --border: rgba(22, 26, 23, 0.11);
+      --serif: 'Fraunces', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: min(980px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Sticky Progress Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 245, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--pine);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex: 1;
+      max-width: 340px;
+      justify-content: flex-end;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--emerald);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(2.75rem, 6vw, 4.75rem) 0 2.5rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--mint);
+      color: var(--emerald);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.35rem, 5vw, 3.8rem);
+      line-height: 1.08;
+      color: var(--pine);
+      margin-bottom: 1.1rem;
+      font-weight: 600;
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 2rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+
+    .summary-card strong {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .summary-card span {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      color: var(--pine);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    .section {
+      padding: 2rem 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: clamp(1.4rem, 3.5vw, 2.25rem);
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      color: var(--pine);
+      line-height: 1.18;
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.4rem;
+    }
+
+    /* Affiliate CTA */
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      padding: 1rem 1.15rem;
+      background: var(--bg);
+      border-radius: 12px;
+      border: 1px dashed rgba(29, 77, 56, 0.3);
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--emerald);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.8rem 1.3rem;
+      border-radius: 10px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-cta:hover {
+      background: var(--pine);
+      transform: translateY(-1px);
+    }
+
+    .link-status {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .link-status.is-placeholder {
+      color: #9A5B13;
+      font-weight: 500;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .check-item:hover {
+      background: var(--bg);
+    }
+
+    .check-item.done {
+      background: var(--mint);
+      border-color: rgba(29, 77, 56, 0.25);
+    }
+
+    .check-item input {
+      margin-top: 0.25rem;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      display: block;
+    }
+
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      color: var(--emerald);
+    }
+
+    .check-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .range-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.65rem;
+    }
+
+    .range-val {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--pine);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .split-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+    }
+
+    .pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+
+    .pill small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .pill strong {
+      font-size: 1.2rem;
+      color: var(--pine);
+    }
+
+    .proj-box {
+      background: var(--pine);
+      color: #F6F5F0;
+      border-radius: 14px;
+      padding: 1.4rem;
+    }
+
+    .proj-box small {
+      color: rgba(246, 245, 240, 0.72);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .proj-num {
+      font-family: var(--serif);
+      font-size: 2.25rem;
+      margin: 0.35rem 0 0.75rem;
+    }
+
+    .proj-note {
+      font-size: 0.82rem;
+      color: rgba(246, 245, 240, 0.78);
+    }
+
+    footer {
+      padding: 2rem 0 3.5rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 720px) {
+      .summary-grid,
+      .calc-grid,
+      .split-pills {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">Let's Make You Some Money</div>
+      <div class="progress-wrap">
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="progress-label" id="progress-label">0 / 8 done</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow" id="greeting-pill">Prepared for PL</span>
+      <h1>Let's make you some money.</h1>
+      <p class="hero-sub">
+        A simple, no-jargon setup guide to get your cash earning interest and your money working in the market—using <strong>Betterment</strong> for automated wealth + high-yield cash, and <strong>Robinhood</strong> for index buys + IRA match.
+      </p>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <strong>Time Needed</strong>
+          <span>~15 minutes</span>
+        </div>
+        <div class="summary-card">
+          <strong>Accounts</strong>
+          <span>Betterment + Robinhood</span>
+        </div>
+        <div class="summary-card">
+          <strong>Goal</strong>
+          <span>Automate on payday</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <!-- Phase 1: Prep -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <div class="step-badge">Phase 01 · Prep (2 Min)</div>
+            <h2>Before You Open Anything</h2>
+          </div>
+        </div>
+        <p class="card-desc">Have these two things handy so both signups take under 5 minutes each.</p>
+        <ul class="checklist">
+          <li class="check-item" data-id="prep-1">
+            <input type="checkbox" id="cb-prep-1" />
+            <div>
+              <span class="check-title">Checking account login (or routing + account number)</span>
+              <span class="check-note">Used to fund your first deposit and set up automatic transfers.</span>
+            </div>
+          </li>
+          <li class="check-item" data-id="prep-2">
+            <input type="checkbox" id="cb-prep-2">
+            <div>
+              <span class="check-title">Driver's license / ID &amp; SSN</span>
+              <span class="check-note">Standard US brokerage identity check (required by law for both apps).</span>
+            </div>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Phase 2: Betterment -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <div class="step-badge">Phase 02 · Automated Wealth &amp; Cash</div>
+            <h2>Set Up Betterment</h2>
+          </div>
+        </div>
+        <p class="card-desc">
+          Betterment is your autopilot: high-yield Cash Reserve for emergency savings, plus automated diversified ETF portfolios so you never have to guess what to buy.
+        </p>
+
+        <div class="cta-row">
+          <a href="#" id="betterment-link" target="_blank" rel="noopener noreferrer" class="btn-cta">
+            Open Betterment via Referral &rarr;
+          </a>
+          <span class="link-status" id="betterment-status"></span>
+        </div>
+
+        <ul class="checklist">
+          <li class="check-item" data-id="bet-1">
+            <input type="checkbox" id="cb-bet-1" />
+            <div>
+              <span class="check-title">Sign up using the referral link above</span>
+              <span class="check-note">Make sure you complete signup in the same browser session so the referral bonus tracks.</span>
+            </div>
+          </li>
+          <li class="check-item" data-id="bet-2">
+            <input type="checkbox" id="cb-bet-2" />
+            <div>
+              <span class="check-title">Open a Cash Reserve &amp; Automated Investing goal</span>
+              <span class="check-note">Keep short-term cash in Cash Reserve; put long-term money in a Core ETF portfolio.</span>
+            </div>
+          </li>
+          <li class="check-item" data-id="bet-3">
+            <input type="checkbox" id="cb-bet-3" />
+            <div>
+              <span class="check-title">Link your bank &amp; turn on auto-deposit</span>
+              <span class="check-note">Even $25–$50/week builds momentum without thinking about it.</span>
+            </div>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Phase 3: Robinhood -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <div class="step-badge">Phase 03 · Direct Investing &amp; Bonus Stock</div>
+            <h2>Set Up Robinhood</h2>
+          </div>
+        </div>
+        <p class="card-desc">
+          Robinhood gives you a free referral stock on signup, clean recurring index buys (like S&amp;P 500 ETFs), and IRA match perks.
+        </p>
+
+        <div class="cta-row">
+          <a href="#" id="robinhood-link" target="_blank" rel="noopener noreferrer" class="btn-cta">
+            Open Robinhood via Referral &rarr;
+          </a>
+          <span class="link-status" id="robinhood-status"></span>
+        </div>
+
+        <ul class="checklist">
+          <li class="check-item" data-id="rh-1">
+            <input type="checkbox" id="cb-rh-1" />
+            <div>
+              <span class="check-title">Create your account via the referral link above</span>
+              <span class="check-note">Link your bank account to unlock the referral reward stock.</span>
+            </div>
+          </li>
+          <li class="check-item" data-id="rh-2">
+            <input type="checkbox" id="cb-rh-2" />
+            <div>
+              <span class="check-title">Claim your free reward stock</span>
+              <span class="check-note">Once verified and linked, tap the reward notification to pick your free fractional share.</span>
+            </div>
+          </li>
+          <li class="check-item" data-id="rh-3">
+            <input type="checkbox" id="cb-rh-3" />
+            <div>
+              <span class="check-title">Set one simple recurring buy (e.g., VOO)</span>
+              <span class="check-note">Start small on payday so you buy steadily through ups and downs.</span>
+            </div>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Calculator -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <div class="step-badge">Quick Split Estimator</div>
+            <h2>Pick Your Monthly Rhythm</h2>
+          </div>
+        </div>
+        <div class="calc-grid">
+          <div>
+            <div class="range-row">
+              <span>Monthly contribution</span>
+              <span class="range-val" id="monthly-display">$200/mo</span>
+            </div>
+            <input type="range" id="monthly-slider" min="50" max="2000" step="25" value="200" />
+            <div class="split-pills">
+              <div class="pill">
+                <small>Betterment (60%)</small>
+                <strong id="bet-split">$120/mo</strong>
+              </div>
+              <div class="pill">
+                <small>Robinhood (40%)</small>
+                <strong id="rh-split">$80/mo</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="proj-box">
+            <small>5-Year Illustrative Value (~7% avg/yr)</small>
+            <div class="proj-num" id="proj-5yr">$14,319</div>
+            <p class="proj-note">
+              Illustrative math only—not financial advice. The real win is building the automatic habit.
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <span>Educational setup guide &middot; Not personalized financial advice</span>
+      <button type="button" class="reset-btn" id="reset-progress">Reset checklist</button>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    const cfg = window.GUIDE_CONFIG || {
+      recipientName: "PL",
+      referrerName: "Ryan",
+      bettermentUrl: "https://www.betterment.com/?referral=PLACEHOLDER",
+      robinhoodUrl: "https://join.robinhood.com/PLACEHOLDER"
+    };
+
+    document.getElementById("greeting-pill").textContent =
+      `Prepared for ${cfg.recipientName} · Referral links from ${cfg.referrerName}`;
+
+    function wireLink(anchorId, statusId, url) {
+      const a = document.getElementById(anchorId);
+      const status = document.getElementById(statusId);
+      a.href = url;
+      const isPlaceholder = !url || url.includes("PLACEHOLDER");
+      if (isPlaceholder) {
+        status.textContent = "Placeholder link — swap in config.js";
+        status.classList.add("is-placeholder");
+      } else {
+        status.textContent = `Active referral link from ${cfg.referrerName}`;
+      }
+    }
+
+    wireLink("betterment-link", "betterment-status", cfg.bettermentUrl);
+    wireLink("robinhood-link", "robinhood-status", cfg.robinhoodUrl);
+
+    const STORAGE_KEY = "money_guide_progress_v1";
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    const items = Array.from(document.querySelectorAll(".check-item"));
+
+    function updateProgress() {
+      const done = items.filter((el) => el.querySelector("input").checked).length;
+      const pct = Math.round((done / items.length) * 100);
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("progress-label").textContent = `${done} / ${items.length} done`;
+    }
+
+    items.forEach((el) => {
+      const id = el.dataset.id;
+      const cb = el.querySelector("input");
+      if (saved[id]) {
+        cb.checked = true;
+        el.classList.add("done");
+      }
+      el.addEventListener("click", (e) => {
+        if (e.target !== cb) cb.checked = !cb.checked;
+        el.classList.toggle("done", cb.checked);
+        saved[id] = cb.checked;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+        updateProgress();
+      });
+    });
+
+    document.getElementById("reset-progress").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      items.forEach((el) => {
+        el.querySelector("input").checked = false;
+        el.classList.remove("done");
+      });
+      updateProgress();
+    });
+
+    updateProgress();
+
+    const slider = document.getElementById("monthly-slider");
+    function updateCalc() {
+      const m = Number(slider.value);
+      document.getElementById("monthly-display").textContent = `$${m.toLocaleString()}/mo`;
+      document.getElementById("bet-split").textContent = `$${Math.round(m * 0.6).toLocaleString()}/mo`;
+      document.getElementById("rh-split").textContent = `$${Math.round(m * 0.4).toLocaleString()}/mo`;
+      const r = 0.07 / 12;
+      const n = 60;
+      const fv = m * ((Math.pow(1 + r, n) - 1) / r);
+      document.getElementById("proj-5yr").textContent = `$${Math.round(fv).toLocaleString()}`;
+    }
+    slider.addEventListener("input", updateCalc);
+    updateCalc();
+  </script>
+</body>
+</html>
