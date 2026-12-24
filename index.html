@@ -436,7 +436,7 @@
         </div>
         <div class="summary-card">
           <strong>Accounts</strong>
-          <span>Betterment + Robinhood</span>
+          <span>Betterment · Robinhood · Kalshi</span>
         </div>
         <div class="summary-card">
           <strong>Goal</strong>
@@ -561,6 +561,50 @@
         </ul>
       </article>
 
+      <!-- Phase 4: Kalshi -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <div class="step-badge">Phase 04 · Event Markets (Optional Sleeve)</div>
+            <h2>Set Up Kalshi</h2>
+          </div>
+        </div>
+        <p class="card-desc">
+          Kalshi is a US-regulated exchange for trading real-world event contracts (inflation, Fed rates, weather, and more). Keep this as a small, capped side-bucket once your Betterment &amp; Robinhood core is rolling.
+        </p>
+
+        <div class="cta-row">
+          <a href="#" id="kalshi-link" target="_blank" rel="noopener noreferrer" class="btn-cta">
+            Open Kalshi via Referral &rarr;
+          </a>
+          <span class="link-status" id="kalshi-status"></span>
+        </div>
+
+        <ul class="checklist">
+          <li class="check-item" data-id="kal-1">
+            <input type="checkbox" id="cb-kal-1" />
+            <div>
+              <span class="check-title">Create your Kalshi account via the referral link above</span>
+              <span class="check-note">Complete signup in the same browser session so the referral bonus applies.</span>
+            </div>
+          </li>
+          <li class="check-item" data-id="kal-2">
+            <input type="checkbox" id="cb-kal-2" />
+            <div>
+              <span class="check-title">Verify identity &amp; link a funding method</span>
+              <span class="check-note">Standard US CFTC-regulated exchange onboarding.</span>
+            </div>
+          </li>
+          <li class="check-item" data-id="kal-3">
+            <input type="checkbox" id="cb-kal-3" />
+            <div>
+              <span class="check-title">Cap your play budget &amp; try a small starter position</span>
+              <span class="check-note">Treat event contracts as a small, defined-risk sleeve—never rent or emergency money.</span>
+            </div>
+          </li>
+        </ul>
+      </article>
+
       <!-- Calculator -->
       <article class="card">
         <div class="card-header">
@@ -610,8 +654,9 @@
     const cfg = window.GUIDE_CONFIG || {
       recipientName: "PL",
       referrerName: "Ryan",
-      bettermentUrl: "https://www.betterment.com/?referral=PLACEHOLDER",
-      robinhoodUrl: "https://join.robinhood.com/PLACEHOLDER"
+      bettermentUrl: "https://www.betterment.com/friend-referral-offer?code=REF7646E3Z",
+      robinhoodUrl: "https://join.robinhood.com/ryanb-c6cbcdcc",
+      kalshiUrl: "https://kalshi.com/r/01355778-fd8b-4916-bbbe-c0b2f751a83f"
     };
 
     document.getElementById("greeting-pill").textContent =
@@ -632,6 +677,7 @@
 
     wireLink("betterment-link", "betterment-status", cfg.bettermentUrl);
     wireLink("robinhood-link", "robinhood-status", cfg.robinhoodUrl);
+    wireLink("kalshi-link", "kalshi-status", cfg.kalshiUrl);
 
     const STORAGE_KEY = "money_guide_progress_v1";
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
