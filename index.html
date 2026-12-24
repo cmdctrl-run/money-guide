@@ -534,7 +534,7 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="eyebrow" id="greeting-pill">Happy Holidays · Prepared for PL</span>
+      <span class="eyebrow">✦ Happy Holidays</span>
       <h1>Three tiers to grow your money.</h1>
       <p class="hero-sub">
         Start safe, automate growth, then add a small fun sleeve.
@@ -597,17 +597,16 @@
 
         <div class="cta-row">
           <a href="#" id="betterment-link" target="_blank" rel="noopener noreferrer" class="btn-cta">
-            Open Betterment via Referral &rarr;
+            Open Betterment &rarr;
           </a>
-          <span class="link-status" id="betterment-status"></span>
         </div>
 
         <ul class="checklist">
           <li class="check-item" data-id="t1-1" data-tier="0">
             <input type="checkbox" />
             <div>
-              <span class="check-title">Sign up via the referral link</span>
-              <span class="check-note">Finish in one browser session so the bonus tracks.</span>
+              <span class="check-title">Sign up on Betterment</span>
+              <span class="check-note">Finish in one browser session.</span>
             </div>
           </li>
           <li class="check-item" data-id="t1-2" data-tier="0">
@@ -676,17 +675,16 @@
 
         <div class="cta-row">
           <a href="#" id="robinhood-link" target="_blank" rel="noopener noreferrer" class="btn-cta">
-            Open Robinhood via Referral &rarr;
+            Open Robinhood &rarr;
           </a>
-          <span class="link-status" id="robinhood-status"></span>
         </div>
 
         <ul class="checklist">
           <li class="check-item" data-id="t2-1" data-tier="1">
             <input type="checkbox" />
             <div>
-              <span class="check-title">Sign up via the referral link &amp; link checking</span>
-              <span class="check-note">Unlocks your free referral reward stock.</span>
+              <span class="check-title">Sign up &amp; link checking</span>
+              <span class="check-note">Unlocks your free reward stock.</span>
             </div>
           </li>
           <li class="check-item" data-id="t2-2" data-tier="1">
@@ -733,17 +731,16 @@
 
         <div class="cta-row">
           <a href="#" id="kalshi-link" target="_blank" rel="noopener noreferrer" class="btn-cta">
-            Open Kalshi via Referral &rarr;
+            Open Kalshi &rarr;
           </a>
-          <span class="link-status" id="kalshi-status"></span>
         </div>
 
         <ul class="checklist">
           <li class="check-item" data-id="t3-1" data-tier="2">
             <input type="checkbox" />
             <div>
-              <span class="check-title">Create your Kalshi account via the referral link</span>
-              <span class="check-note">Complete in one session so the referral bonus applies.</span>
+              <span class="check-title">Create your Kalshi account</span>
+              <span class="check-note">Complete signup in one session.</span>
             </div>
           </li>
           <li class="check-item" data-id="t3-2" data-tier="2">
@@ -785,21 +782,9 @@
       kalshiUrl: "https://kalshi.com/r/01355778-fd8b-4916-bbbe-c0b2f751a83f"
     };
 
-    document.getElementById("greeting-pill").textContent =
-      `Happy Holidays · Prepared for ${cfg.recipientName} by ${cfg.referrerName}`;
-
-    function wireLink(anchorId, statusId, url) {
-      const a = document.getElementById(anchorId);
-      const status = document.getElementById(statusId);
-      a.href = url;
-      status.textContent = url && !url.includes("PLACEHOLDER")
-        ? `Referral link from ${cfg.referrerName}`
-        : "Placeholder link — swap in config.js";
-    }
-
-    wireLink("betterment-link", "betterment-status", cfg.bettermentUrl);
-    wireLink("robinhood-link", "robinhood-status", cfg.robinhoodUrl);
-    wireLink("kalshi-link", "kalshi-status", cfg.kalshiUrl);
+    document.getElementById("betterment-link").href = cfg.bettermentUrl;
+    document.getElementById("robinhood-link").href = cfg.robinhoodUrl;
+    document.getElementById("kalshi-link").href = cfg.kalshiUrl;
 
     const tabs = Array.from(document.querySelectorAll(".step-tab"));
     const panels = Array.from(document.querySelectorAll(".tier-panel"));
